@@ -77,7 +77,8 @@ Vercel was the first choice, and its configuration is kept. The Netlify / Cloudf
 | Camera: `Permissions-Policy: camera=(self)`; HTTPS required | Configured in `_headers`; the host must serve HTTPS |
 | PWA: manifest, icons, offline | Done, tested |
 | GitHub Pages workflow + sub-path check | Done (`npm run test:pages`: 8/8). Local git repo with the first commit |
-| **Create repo `ghadaalzuair/mirah`, push, enable Pages (Source: GitHub Actions)** | **Waiting for the owner.** Needs GitHub sign-in in the browser |
+| Repo `ghadaalzuair/mirah` (public), Pages enabled (Source: GitHub Actions) | **Deployed 2026-12-17: https://ghadaalzuair.github.io/mirah/** |
+| Live check (Chromium, real HTTPS) | **12/12:** HTTPS 200 + HSTS, secure context, app starts, Readex Pro from the site itself, no external requests, manifest ar/rtl, camera streams, service worker scope `/mirah/`, opens offline, no failed requests, no console errors |
 | Vercel configuration (`vercel.json`), alternative | Done, verified locally (`npm run test:vercel`: 31/31) |
 
 ## Hosts

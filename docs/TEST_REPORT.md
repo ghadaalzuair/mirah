@@ -14,6 +14,7 @@
 | End-to-end workflows | `npm run test:fixtures` then `npm run test:e2e` | **11 / 11 passed (99 checks)** |
 | Production build / PWA | `npm run test:pwa` | **passed** (manifest, service worker active, offline start-up, Readex Pro available offline) |
 | Vercel configuration + production build under real headers | `npm run test:vercel` | **31 / 31 passed** |
+| **Live site** https://ghadaalzuair.github.io/mirah/ (2026-12-17) | Playwright Chromium over real HTTPS | **12 / 12 passed:** HTTPS + HSTS, app, font, no external requests, manifest, camera, service worker, offline, no errors |
 | Manual smoke check | `npm run serve`, then http://localhost:5173 in Google Chrome | Home screen renders with Readex Pro; no console errors |
 
 ## Problems found in this run, and the fixes
