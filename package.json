@@ -1,0 +1,22 @@
+{
+  "name": "mirah",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "مِرآة — personal colour discovery and visual memory (PWA, no runtime dependencies)",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:browser": "node scripts/py.mjs tests/run_browser_tests.py",
+    "test:fixtures": "node scripts/py.mjs tests/e2e/make_fixtures.py",
+    "test:e2e": "node scripts/py.mjs tests/e2e/run_e2e.py",
+    "test:pwa": "node scripts/py.mjs tests/e2e/pwa_check.py",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test:vercel": "node scripts/py.mjs tests/e2e/vercel_check.py",
+    "preview:vercel": "npm run build && node scripts/preview-vercel.mjs",
+    "test:pages": "node scripts/py.mjs tests/e2e/pages_check.py"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
