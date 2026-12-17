@@ -14,9 +14,23 @@ Upload `dist/` as the site root. A subdirectory also works, because all paths ar
 
 **Local check of the build:** `node scripts/serve.mjs dist 5174`, then open http://localhost:5174. `npm run test:pwa` does this automatically and also checks offline start-up.
 
-## Chosen host: Vercel
+## Chosen host: GitHub Pages
 
-**Vercel is the chosen host.** The Netlify / Cloudflare Pages setup (`_headers`) is kept and still works, and both files carry the same headers (checked by `npm run test:vercel`).
+The app is published the same way as `ghadaalzuair.github.io/dima/`, at **`https://ghadaalzuair.github.io/mirah/`** (repo `ghadaalzuair/mirah`, public).
+
+- **Workflow:** `.github/workflows/deploy.yml`, the same pattern as dima. On every push to `main`, GitHub Actions runs `npm test`, then `npm run build`, then publishes `dist/` to Pages. There is no `npm ci`, because the app has no dependencies.
+- **One-time setup:** in the repo, Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+- **HTTPS:** automatic on `github.io`, which is HSTS-preloaded. The camera works.
+- **Sub-path `/mirah/`:** all paths, the manifest (`start_url`/`scope` = `./`) and the service-worker scope are relative. `npm run test:pages` checks this locally (8/8).
+- **Headers:** Pages does not allow custom response headers. So:
+  - the CSP comes from the `<meta>` tag in `index.html` (same policy, enforced in the tests);
+  - `frame-ancestors` and the other header-only protections (HSTS aside, which `github.io` provides) are not applied;
+  - camera access needs no header, because the app is top-level on its own origin.
+- **Line endings:** `.gitattributes` pins LF, so the build hash is the same on Windows and on the Actions runner.
+
+## Alternative host: Vercel (configured, not used)
+
+Vercel was the first choice, and its configuration is kept. The Netlify / Cloudflare Pages setup (`_headers`) is kept and still works, and both files carry the same headers (checked by `npm run test:vercel`).
 
 **`vercel.json`** (project root) holds the whole configuration, so no dashboard settings are needed:
 
@@ -62,8 +76,9 @@ Upload `dist/` as the site root. A subdirectory also works, because all paths ar
 | CSP with no external origins (meta tag + `_headers`) | Done |
 | Camera: `Permissions-Policy: camera=(self)`; HTTPS required | Configured in `_headers`; the host must serve HTTPS |
 | PWA: manifest, icons, offline | Done, tested |
-| Vercel configuration (`vercel.json`) | Done, verified locally (`npm run test:vercel`: 31/31) |
-| **Link the Vercel account and deploy** | **Waiting for the owner's approval.** It needs a Vercel login. Optional: a custom domain |
+| GitHub Pages workflow + sub-path check | Done (`npm run test:pages`: 8/8). Local git repo with the first commit |
+| **Create repo `ghadaalzuair/mirah`, push, enable Pages (Source: GitHub Actions)** | **Waiting for the owner.** Needs GitHub sign-in in the browser |
+| Vercel configuration (`vercel.json`), alternative | Done, verified locally (`npm run test:vercel`: 31/31) |
 
 ## Hosts
 

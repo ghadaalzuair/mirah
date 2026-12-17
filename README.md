@@ -27,6 +27,7 @@ Requirements: Node.js ≥ 20. Tests also need Python 3.10+ with `pip install pla
 | `npm run test:e2e` | End-to-end workflows A–H, layout and typeface, with a real camera stream from Chromium's fake device |
 | `npm run test:pwa` | Builds, then checks the manifest, service worker, offline start and the offline font |
 | `npm run preview:vercel` | Builds, then serves `dist/` as Vercel would (`vercel.json` headers) at http://localhost:5180 |
+| `npm run test:pages` | Checks the build as GitHub Pages serves it, under `/mirah/` with no custom headers |
 | `npm run test:vercel` | Checks `vercel.json`, its parity with `_headers`, and the production build under the real headers |
 | `npm run build` | Production build to `dist/`, with a content-hashed service-worker cache |
 

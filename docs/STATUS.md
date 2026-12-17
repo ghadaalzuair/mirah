@@ -39,7 +39,7 @@
 | Accessibility | Labels, roles, focus states, keyboard (marker arrows, zoom +/−, divider, Esc), reduced motion, contrast-aware text | Implemented (keyboard paths partly tested; no screen-reader audit) |
 | PWA | Manifest, icons, service worker, offline start, hashed cache per build | Tested |
 | Security | CSP, content validation, escaping, no secrets, no uploads | Implemented |
-| Deployment | Production build; **Vercel chosen** (`vercel.json`: build, output, headers, no rewrites); `_headers` kept for Netlify/Cloudflare Pages | Tested locally (`npm run test:vercel` 31/31, Vercel-style preview server). **Not deployed:** waiting for the owner to link a Vercel account |
+| Deployment | **GitHub Pages chosen** (Actions workflow like dima, sub-path `/mirah/` tested 8/8); Vercel kept as an alternative (`vercel.json`: build, output, headers, no rewrites); `_headers` kept for Netlify/Cloudflare Pages | Tested locally (`npm run test:vercel` 31/31, Vercel-style preview server). **Not deployed:** waiting for the owner to link a Vercel account |
 | Typeface | Readex Pro self-hosted (`assets/fonts/`, variable 160–700, Arabic + Latin + Latin-ext, OFL.txt); no Google Fonts | Tested (loads from own origin, renders Arabic and Latin, works offline, CSP clean) |
 | Tooling | Build and all test suites run on Windows, Linux and macOS (`scripts/py.mjs`, UTF-8, Chromium autodetect) | Tested on Windows 11 and Linux |
 | Paint matching | — | Not implemented (removed: no real catalogue data exists) |
